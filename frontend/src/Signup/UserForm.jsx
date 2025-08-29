@@ -44,16 +44,20 @@ function FormPage() {
   };
 
   return (
-    <div className="container mt-5">
-      <div className="card shadow-sm">
-        <div className="card-body">
-          <h2 className="card-title text-center mb-4">Create Form</h2>
+    <div className="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-light">
+      <div
+        className="card shadow-lg border-0 rounded-4"
+        style={{ maxWidth: "600px", width: "100%" }}
+      >
+        <div className="card-body p-4 p-md-5">
+          <h2 className="text-center mb-4 fw-bold text-primary">Create Form</h2>
           <form onSubmit={handleSubmit}>
+            {/* Name */}
             <div className="mb-3">
-              <label className="form-label">Name</label>
+              <label className="form-label fw-semibold">Name</label>
               <input
                 type="text"
-                className="form-control"
+                className="form-control form-control-lg"
                 name="name"
                 placeholder="Enter your name"
                 onChange={handleChange}
@@ -61,22 +65,24 @@ function FormPage() {
               />
             </div>
 
+            {/* DOB */}
             <div className="mb-3">
-              <label className="form-label">Date of Birth</label>
+              <label className="form-label fw-semibold">Date of Birth</label>
               <input
                 type="date"
-                className="form-control"
+                className="form-control form-control-lg"
                 name="dateOfBirth"
                 onChange={handleChange}
                 required
               />
             </div>
 
+            {/* Place */}
             <div className="mb-3">
-              <label className="form-label">Place</label>
+              <label className="form-label fw-semibold">Place</label>
               <input
                 type="text"
-                className="form-control"
+                className="form-control form-control-lg"
                 name="place"
                 placeholder="Enter your place"
                 onChange={handleChange}
@@ -84,11 +90,12 @@ function FormPage() {
               />
             </div>
 
+            {/* Phone */}
             <div className="mb-3">
-              <label className="form-label">Phone Number</label>
+              <label className="form-label fw-semibold">Phone Number</label>
               <input
                 type="tel"
-                className="form-control"
+                className="form-control form-control-lg"
                 name="phoneNumber"
                 placeholder="Enter your phone number"
                 onChange={handleChange}
@@ -96,11 +103,12 @@ function FormPage() {
               />
             </div>
 
+            {/* Email */}
             <div className="mb-3">
-              <label className="form-label">Email ID</label>
+              <label className="form-label fw-semibold">Email ID</label>
               <input
                 type="email"
-                className="form-control"
+                className="form-control form-control-lg"
                 name="emailId"
                 placeholder="Enter your email"
                 onChange={handleChange}
@@ -108,8 +116,9 @@ function FormPage() {
               />
             </div>
 
+            {/* Uploads */}
             <div className="mb-3">
-              <label className="form-label">Upload Photo</label>
+              <label className="form-label fw-semibold">Upload Photo</label>
               <input
                 className="form-control"
                 type="file"
@@ -119,7 +128,7 @@ function FormPage() {
             </div>
 
             <div className="mb-3">
-              <label className="form-label">Upload Aadhaar</label>
+              <label className="form-label fw-semibold">Upload Aadhaar</label>
               <input
                 className="form-control"
                 type="file"
@@ -128,8 +137,8 @@ function FormPage() {
               />
             </div>
 
-            <div className="mb-3">
-              <label className="form-label">Upload PAN</label>
+            <div className="mb-4">
+              <label className="form-label fw-semibold">Upload PAN</label>
               <input
                 className="form-control"
                 type="file"
@@ -138,17 +147,29 @@ function FormPage() {
               />
             </div>
 
+            {/* Submit */}
             <div className="text-center">
-              <button type="submit" className="btn btn-primary px-5">
+              <button
+                type="submit"
+                className="btn btn-primary w-100 py-2 fw-semibold rounded-3"
+              >
                 Submit
               </button>
             </div>
           </form>
-          <div className="d-flex justify-content-center mb-4 mt-5">
-            <Link to="/login" className="btn btn-outline-primary me-3">
+
+          {/* Links */}
+          <div className="d-flex justify-content-center gap-3 mt-4">
+            <Link
+              to="/login"
+              className="btn btn-outline-primary px-4 rounded-3"
+            >
               Login
             </Link>
-            <Link to="/signup" className="btn btn-outline-success">
+            <Link
+              to="/signup"
+              className="btn btn-outline-success px-4 rounded-3"
+            >
               Sign Up
             </Link>
           </div>
