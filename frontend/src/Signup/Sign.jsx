@@ -30,7 +30,7 @@ function Sign() {
   };
 
   return (
-    <div className="container-fluid min-vh-100 min-vw-100 -flex justify-content-center align-items-center bg-light">
+    <div className="container-fluid min-vh-100 d-flex justify-content-center align-items-center bg-light">
       <div className="col-12 col-sm-8 col-md-6 col-lg-4">
         <div className="card shadow-lg border-0 rounded-4">
           <div className="card-body p-4 p-md-5">
