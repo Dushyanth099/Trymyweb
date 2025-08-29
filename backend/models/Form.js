@@ -9,7 +9,7 @@ const formSchema = new mongoose.Schema(
     aadhaarImage: { type: String },
     panImage: { type: String },
     phoneNumber: { type: String, required: true },
-    emailId: { type: String, required: true },
+    emailId: { type: String, required: true, unique: true },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
   },
   { timestamps: true }

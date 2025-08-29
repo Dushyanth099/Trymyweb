@@ -36,25 +36,3 @@ export const login = async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 };
-
-// Create form (only for users)
-// export const form = async (req, res) => {
-//   const { title, description, userId } = req.body;
-//   try {
-//     const newForm = new Form({ title, description, createdBy: userId });
-//     await newForm.save();
-//     res.status(201).json({ message: "Form created successfully!" });
-//   } catch (err) {
-//     res.status(500).json({ message: err.message });
-//   }
-// };
-
-// Get all forms (only for admin)
-// export const forms = async (req, res) => {
-//   try {
-//     const forms = await Form.find().populate("createdBy", "username");
-//     res.json(forms);
-//   } catch (err) {
-//     res.status(500).json({ message: err.message });
-//   }
-// };

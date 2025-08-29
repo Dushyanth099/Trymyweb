@@ -1,9 +1,21 @@
 import Form from "../models/Form.js";
 
 // ✅ Create form
+// In your createForm controller
 export const createForm = async (req, res) => {
   try {
     const { name, dateOfBirth, place, phoneNumber, emailId } = req.body;
+
+    // Validate email is provided
+    if (!emailId) {
+      return res.status(400).json({ message: "Email is required" });
+    }
+
+    // Check if email already exists
+    const existingForm = await Form.findOne({ emailId });
+    if (existingForm) {
+      return res.status(400).json({ message: "Email already exists" });
+    }
 
     const newForm = new Form({
       name,
@@ -14,12 +26,15 @@ export const createForm = async (req, res) => {
       photo: req.files?.photo?.[0]?.path || "",
       aadhaarImage: req.files?.aadhaarImage?.[0]?.path || "",
       panImage: req.files?.panImage?.[0]?.path || "",
-      createdBy: req.user?._id, // assuming auth middleware
+      createdBy: req.user?._id,
     });
 
     await newForm.save();
     res.status(201).json({ message: "Form created successfully", newForm });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(400).json({ message: "Email already exists" });
+    }
     res.status(500).json({ message: error.message });
   }
 };
